@@ -1,0 +1,52 @@
+name: Report a bug
+description: Something in Tempo does not work, gives a wrong result or loses data.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time. What you write here is public: leave out your name, e-mail address, Lichess token and anything else private.
+  - type: input
+    id: version
+    attributes:
+      label: Tempo version
+      description: Settings, About.
+      placeholder: "1.0.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options: [Windows 10, Windows 11, Other or not sure]
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where in Tempo
+      options: [Daily training, Train, Repertoires, Analysis, Game Review, Play, Statistics, Settings, Installing or updating, Somewhere else]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: The steps that lead to the problem, as exactly as you can.
+      placeholder: |
+        1. Opened Repertoires
+        2. Imported a PGN file with ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything that helps
+      description: A screenshot, the PGN or FEN of the position, whether it happens every time.

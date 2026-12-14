@@ -1,0 +1,30 @@
+name: Rebuild the Tempo website
+
+# When a release is published here, ask Cloudflare Pages to rebuild the website.
+# The build reads the newest release from the GitHub API (npm run build:fetch),
+# so the Download page shows the new version, size, SHA-256 and notes.
+#
+# One-time set-up: in this repository, Settings > Secrets and variables > Actions,
+# add a secret named CLOUDFLARE_DEPLOY_HOOK_URL holding the deploy hook URL from
+# Cloudflare (see DEPLOY.md in the website project). Without the secret this does nothing.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  redeploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Cloudflare Pages deploy hook
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "CLOUDFLARE_DEPLOY_HOOK_URL is not set; skipping."
+            exit 0
+          fi
+          curl --fail --silent --show-error --request POST "$HOOK"

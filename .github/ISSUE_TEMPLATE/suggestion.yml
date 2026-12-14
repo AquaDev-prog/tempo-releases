@@ -1,0 +1,28 @@
+name: Suggest an improvement
+description: Something missing, awkward or unclear.
+labels: [suggestion]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        What you write here is public: leave out anything private.
+  - type: dropdown
+    id: area
+    attributes:
+      label: About
+      options: [The app, This website, Something else]
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What were you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would have helped?
+      description: For a course, name the course, the chapter and the move.
+    validations:
+      required: true

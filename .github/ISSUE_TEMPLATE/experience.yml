@@ -1,0 +1,28 @@
+name: Share your experience
+description: How Tempo fits the way you study, what you like and what you do not.
+labels: [experience]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Short or long, both help. What you write here is public: leave out anything private.
+  - type: dropdown
+    id: level
+    attributes:
+      label: Your level, roughly
+      options: [Beginner, Club player, Strong club player, Titled or near-titled, Coach, Prefer not to say]
+  - type: textarea
+    id: use
+    attributes:
+      label: How do you use Tempo?
+      description: What you train, how often, which parts you use most.
+    validations:
+      required: true
+  - type: textarea
+    id: good
+    attributes:
+      label: What works well?
+  - type: textarea
+    id: bad
+    attributes:
+      label: What gets in the way, or made you stop?
